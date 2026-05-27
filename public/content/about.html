@@ -1,0 +1,73 @@
+<h2 class="section-title">
+    Об интернет-магазине
+    <span class="section-bar"></span>
+</h2>
+<p class="section-subtitle">Vinyl Vault — итоговый учебный проект по практическим работам №13–17.</p>
+
+<div class="stats-row">
+    <div class="stat-card">
+        <div class="stat-value">11 243</div>
+        <div class="stat-label">пластинок в каталоге*</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">2008</div>
+        <div class="stat-label">работаем с</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">448</div>
+        <div class="stat-label">новых поступлений</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">5</div>
+        <div class="stat-label">технологий PWA</div>
+    </div>
+</div>
+
+<div class="about-card">
+    <p>
+        <strong>Vinyl Vault</strong> — независимый интернет-магазин винила, CD, кассет и книг о
+        музыке. Мы привозим пластинки из Европы, Японии и США, специализируемся на старых
+        пластинках высокого качества и современных релизах. Магазин работает как
+        прогрессивное веб-приложение, поэтому им удобно пользоваться даже там, где нет интернета.
+    </p>
+
+    <h3>Что умеет приложение</h3>
+    <ul>
+        <li>Просмотр каталога офлайн (кэш Service Worker).</li>
+        <li>Корзина и список напоминаний, которые сохраняются в <code>localStorage</code>.</li>
+        <li>Реал-тайм события через WebSocket — видно, когда другой покупатель добавил товар.</li>
+        <li>Push-уведомления о пополнении каталога (web-push + VAPID).</li>
+        <li>Кнопка «Отложить на 5 минут» прямо в системном уведомлении.</li>
+        <li>Установка как нативного приложения на ПК и мобильные устройства.</li>
+    </ul>
+
+    <h3>Технологии по практикам</h3>
+    <ul>
+        <li><strong>Практика №13.</strong> Service Worker: офлайн-режим, перехват <code>fetch</code>,
+            кэш-стратегии, <code>localStorage</code>.</li>
+        <li><strong>Практика №14.</strong> Web App Manifest: установка как нативного приложения,
+            иконки разных размеров, мета-теги.</li>
+        <li><strong>Практика №15.</strong> HTTPS + App Shell: мгновенный каркас, динамическая
+            подгрузка контента, поддержка mkcert-сертификатов.</li>
+        <li><strong>Практика №16.</strong> Socket.IO + web-push: двусторонняя связь,
+            VAPID-ключи, эндпоинты <code>/subscribe</code> и <code>/unsubscribe</code>.</li>
+        <li><strong>Практика №17.</strong> Детализированные push: напоминания с датой/временем,
+            <code>setTimeout</code> на сервере, snooze-action «Отложить на 5 минут».</li>
+    </ul>
+
+    <h3>Доставка и оплата</h3>
+    <p>
+        Доставка курьером по Москве и Санкт-Петербургу, СДЭК и Почтой России — по всей стране.
+        От 5 000 ₽ — доставка бесплатно.
+    </p>
+
+    <h3>Контакты</h3>
+    <p>
+        Адрес: ул. Музыкальная, 33 · Телефон: +7 (495) 000-00-00 · Email:
+        <code>hello@vinyl-vault.local</code>
+    </p>
+
+    <p style="margin-top:1.5rem; color:var(--ink-dim); font-size:0.85rem;">
+        * Количество в каталоге — условное, это учебный проект с фиксированным набором товаров.
+    </p>
+</div>

@@ -1,0 +1,35 @@
+<div class="oracle-card">
+    <h2 class="oracle-title">Виниловый оракул</h2>
+    <p class="oracle-lead">
+        Подскажите, какую пластинку вы давно ждёте — оракул запомнит и пришлёт push-уведомление,
+        как только она появится в каталоге. Можно отложить напоминание прямо из уведомления на 5 минут.
+    </p>
+
+    <form id="reminder-form" class="reminder-form">
+        <div>
+            <label for="reminder-text">Что искать</label>
+            <input type="text" id="reminder-text" placeholder="Например: Pink Floyd — The Wall" required>
+        </div>
+        <div>
+            <label for="reminder-product">Уже есть в каталоге?</label>
+            <select id="reminder-product">
+                <option value="">— любая пластинка —</option>
+            </select>
+        </div>
+        <div class="full-row">
+            <label for="reminder-time">Когда напомнить</label>
+            <input type="datetime-local" id="reminder-time" required>
+        </div>
+        <div class="full-row">
+            <button type="submit" class="btn-submit">Передать оракулу</button>
+        </div>
+    </form>
+</div>
+
+<h2 class="section-title">
+    Активные напоминания
+    <span class="section-bar"></span>
+</h2>
+<ul id="reminders-list" class="reminder-list">
+    <!-- Список рендерится из app.js -->
+</ul>

@@ -1,0 +1,38 @@
+<section class="auth-page">
+    <div class="auth-card">
+        <h2 class="auth-title">Регистрация</h2>
+        <p class="auth-lead">Создайте аккаунт, чтобы оформлять заказы и получать push о новых поступлениях.</p>
+
+        <form id="register-form" class="auth-form">
+            <div class="auth-row">
+                <div class="auth-field">
+                    <label for="register-first-name">Имя</label>
+                    <input type="text" id="register-first-name" placeholder="Иван" required autocomplete="given-name">
+                </div>
+                <div class="auth-field">
+                    <label for="register-last-name">Фамилия</label>
+                    <input type="text" id="register-last-name" placeholder="Иванов" required autocomplete="family-name">
+                </div>
+            </div>
+            <div class="auth-field">
+                <label for="register-email">Email</label>
+                <input type="email" id="register-email" placeholder="you@example.com" required autocomplete="email">
+            </div>
+            <div class="auth-field">
+                <label for="register-password">Пароль</label>
+                <input type="password" id="register-password" placeholder="Не менее 6 символов" required minlength="6" autocomplete="new-password">
+            </div>
+            <div class="auth-field">
+                <label for="register-password-confirm">Повторите пароль</label>
+                <input type="password" id="register-password-confirm" placeholder="••••••••" required minlength="6" autocomplete="new-password">
+            </div>
+            <p id="register-error" class="auth-error" style="display:none;"></p>
+            <button type="submit" class="auth-submit">Создать аккаунт</button>
+        </form>
+
+        <p class="auth-switch">
+            Уже есть аккаунт?
+            <button type="button" class="auth-link" data-go-page="login">Войти</button>
+        </p>
+    </div>
+</section>

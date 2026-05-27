@@ -1,0 +1,21 @@
+{
+  "name": "music-store-pwa",
+  "version": "1.0.0",
+  "description": "Музыкальный магазин (винил, CD, кассеты, книги о музыкантах) - PWA с офлайн-режимом, WebSocket и push-уведомлениями. Итоговый проект по практическим работам №13-17.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "vapid": "web-push generate-vapid-keys"
+  },
+  "keywords": ["pwa", "service-worker", "websocket", "web-push", "music-store"],
+  "author": "FBKR3 student",
+  "license": "MIT",
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "web-push": "^3.6.7"
+  }
+}

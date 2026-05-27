@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Web App Manifest (Практика №14) -->
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Мета-теги для мобильных платформ (Практика №14) -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#f5f1ea">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="application-name" content="Vinyl Vault">
+    <meta name="apple-mobile-web-app-title" content="Vinyl Vault">
+    <meta name="description" content="Интернет-магазин виниловых пластинок, CD, кассет и книг о музыке. PWA с офлайн-режимом и push-уведомлениями о новых поступлениях.">
+
+    <!-- Иконки -->
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icons/icon-192.svg">
+
+    <title>Vinyl Vault — Купить виниловые пластинки и CD</title>
+
+    <!-- Шрифты (Cormorant Garamond + Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <!-- ============ Top bar ============ -->
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <span>Доставка по всей России с 2008 года</span>
+            <span class="promo">Бесплатная доставка от 5 000 ₽</span>
+            <span>+7 (495) 000-00-00</span>
+        </div>
+    </div>
+
+    <!-- ============ App Shell: шапка (Практика №15) ============ -->
+    <header class="app-header">
+        <div class="header-main">
+            <div class="brand">
+                <div class="brand-mark">VV</div>
+                <div class="brand-text">
+                    <h1 class="brand-title">Vinyl Vault</h1>
+                    <span class="brand-tagline">Винил · CD · Кассеты · Книги</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <span id="online-status" class="status-pill">● online</span>
+                <div id="auth-controls" class="header-user">
+                    <button id="auth-login-btn" class="icon-btn icon-btn--accent" type="button">Войти</button>
+                    <button id="auth-register-btn" class="icon-btn" type="button">Регистрация</button>
+                    <span id="user-greeting" class="user-greeting" style="display:none;"></span>
+                    <button id="auth-logout-btn" class="icon-btn icon-btn--off" type="button" style="display:none;">Выйти</button>
+                </div>
+                <button id="enable-push" class="icon-btn" title="Подписаться на push-уведомления о новых поступлениях">
+                    Подписка на новинки
+                </button>
+                <button id="disable-push" class="icon-btn icon-btn--off" style="display:none;">
+                    Отписаться от рассылки
+                </button>
+            </div>
+        </div>
+        <nav class="app-nav">
+            <div class="app-nav-inner">
+                <button id="nav-catalog"   class="nav-btn is-active" data-page="catalog">Каталог</button>
+                <button id="nav-cart"      class="nav-btn"            data-page="cart">
+                    Корзина <span id="cart-counter" class="cart-counter">0</span>
+                </button>
+                <button id="nav-reminders" class="nav-btn"            data-page="reminders">Виниловый оракул</button>
+                <button id="nav-guide"     class="nav-btn"            data-page="guide">Гид для новичков</button>
+                <button id="nav-about"     class="nav-btn"            data-page="about">О магазине</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Сюда динамически загружается контент через fetch (Практика №15) -->
+    <main id="app-content" class="app-main container">
+        <div class="app-skeleton">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+        </div>
+    </main>
+
+    <!-- Контейнер для toast-уведомлений (Практика №16 — WebSocket) -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- ============ Footer ============ -->
+    <footer class="app-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Vinyl Vault</h4>
+                    <p style="font-size:0.85rem; line-height:1.6; color:#c9c4b8; margin:0;">
+                        Независимый магазин винила, CD, кассет и книг о музыке.
+                        Каждый день привозим свежие релизы из Европы, Японии и США.
+                    </p>
+                </div>
+                <div>
+                    <h4>Каталог</h4>
+                    <ul>
+                        <li><a href="#" data-foot-page="catalog">Винил</a></li>
+                        <li><a href="#" data-foot-page="catalog">CD</a></li>
+                        <li><a href="#" data-foot-page="catalog">Кассеты</a></li>
+                        <li><a href="#" data-foot-page="catalog">Книги о музыке</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Покупателям</h4>
+                    <ul>
+                        <li><a href="#" data-foot-page="cart">Корзина</a></li>
+                        <li><a href="#" data-foot-page="reminders">Оракул новинок</a></li>
+                        <li><a href="#" data-foot-page="guide">Гид для новичков</a></li>
+                        <li><a href="#" data-go-page="login">Вход</a></li>
+                        <li><a href="#" data-go-page="register">Регистрация</a></li>
+                        <li><a href="#" data-foot-page="about">Доставка и оплата</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li>ул. Музыкальная, 33</li>
+                        <li>+7 (495) 000-00-00</li>
+                        <li>hello@vinyl-vault.local</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2008–2026 Vinyl Vault · Учебный PWA-проект по практикам №13–17
+            </div>
+        </div>
+    </footer>
+
+    <!-- Socket.IO client (Практика №16) -->
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="/app.js" defer></script>
+</body>
+</html>
